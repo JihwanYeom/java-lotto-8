@@ -7,6 +7,7 @@ import org.junit.jupiter.api.Test;
 
 public class MoneyTest {
     private static final String VALID_NUMBER = "1000";
+    private static final String INVALID_NUMBER = "3500";
     private static final String NEGATIVE_NUMBER = "-1";
     private static final String NOT_NUMBER = "a";
     private static final String BLANK = "";
@@ -37,6 +38,13 @@ public class MoneyTest {
         assertThatThrownBy(() -> Money.from(BLANK))
                 .isInstanceOf(IllegalArgumentException.class)
                 .hasMessage("[ERROR] 금액은 공백일 수 없습니다");
+    }
+
+    @Test
+    void 구매_금액이_로또_가격으로_나누어_떨어지지_않을_경우_예외를_던진다() {
+        assertThatThrownBy(() -> Money.from(INVALID_NUMBER))
+                .isInstanceOf(IllegalArgumentException.class)
+                .hasMessageContaining("[ERROR] 구입 금액은 로또 가격의 배수여야 합니다");
     }
 
     @Test
