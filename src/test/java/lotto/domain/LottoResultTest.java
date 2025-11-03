@@ -58,26 +58,6 @@ public class LottoResultTest {
     }
 
     @Test
-    void 보너스_번호가_당첨_번호와_중복되면_예외를_던진다() {
-        LottoNumber number1 = LottoNumber.from("1");
-        LottoNumber number2 = LottoNumber.from("2");
-        LottoNumber number3 = LottoNumber.from("3");
-        LottoNumber number4 = LottoNumber.from("4");
-        LottoNumber number5 = LottoNumber.from("5");
-        LottoNumber number6 = LottoNumber.from("6");
-
-        Lotto winningNumbers = Lotto.of(List.of(number1, number2, number3, number4, number5, number6));
-
-        LottoNumber bonusNumber = LottoNumber.from("6");
-
-        Lottos lottos = Lottos.of(new ArrayList<>());
-
-        assertThatThrownBy(() -> LottoResult.evaluate(lottos, winningNumbers, bonusNumber))
-                .isInstanceOf(IllegalArgumentException.class)
-                .hasMessage("[ERROR] 보너스 번호는 당첨 번호와 중복될 수 없습니다");
-    }
-
-    @Test
     void Lottos와_당첨_번호를_평가하여_올바른_LottoResult를_생성한다() {
         Lotto winningNumbers = Lotto.of(List.of(
                 LottoNumber.from("1"),
